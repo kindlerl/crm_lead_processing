@@ -1,0 +1,10 @@
+{
+    "lead_id": "lead_TEST123XYZ",
+    "display_name": "Test User Lead",
+    "lead_email": "test.user@example.com",
+    "lead_owner": "Test Owner",
+    "funnel": "TEST FUNNEL",
+    "status_label": "Potential",
+    "date_created": "2025-09-04T07:27:17.642000+00:00"
+}
+

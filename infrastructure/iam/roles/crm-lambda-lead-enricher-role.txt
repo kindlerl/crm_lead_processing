@@ -1,0 +1,44 @@
+Name: crm-lambda-lead-enricher-role Info
+Description: Allows Lambda functions to call AWS services on your behalf.
+Policies:
+  AWSLambdaBasicExecutionRole
+  Customer Inline (JSON Below)
+  {
+      "Version": "2012-10-17",
+      "Statement": [
+          {
+              "Sid": "ReadCRMEventsFromRawBucket",
+              "Effect": "Allow",
+              "Action": [
+                  "s3:GetObject"
+              ],
+              "Resource": "arn:aws:s3:::crm-leads-raw/source/*"
+          },
+          {
+              "Sid": "WriteEnrichedEvents",
+              "Effect": "Allow",
+              "Action": [
+                  "s3:PutObject"
+              ],
+              "Resource": "arn:aws:s3:::crm-leads-raw/enriched/*"
+          },
+          {
+              "Sid": "ReceiveFromDelayQueue",
+              "Effect": "Allow",
+              "Action": [
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage",
+                  "sqs:GetQueueAttributes"
+              ],
+              "Resource": "arn:aws:sqs:us-east-1:185003592779:crm-leads-delay-queue"
+          },
+          {
+              "Sid": "ReadLookupFiles",
+              "Effect": "Allow",
+              "Action": [
+                  "s3:GetObject"
+              ],
+              "Resource": "arn:aws:s3:::crm-leads-raw/lookup/*"
+          }
+      ]
+  }

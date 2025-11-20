@@ -1,0 +1,12 @@
+flowchart LR
+    CloseCRM[Close CRM<br/>Webhook] -->|lead.created| APIGW[API Gateway /crm]
+    APIGW --> Lambda1[Lambda #1<br/>crm-webhook-handler]
+    Lambda1 -->|write crm_event_LEAD_ID.json| S3Raw[(S3 Bucket<br/>crm-leads-raw /source)]
+
+    S3Raw -->|ObjectCreated event| SQSDelay[(SQS Delay Queue<br/>DelaySeconds=600)]
+    SQSDelay -->|after 10 min| Lambda2[Lambda #2<br/>lead-enricher-and-notifier]
+
+    Lambda2 -->|GET LEAD_ID.json| PublicS3[(Public S3<br/>dea-lead-owner)]
+    Lambda2 -->|write enriched JSON| S3Enriched[(S3<br/>/enriched)]
+    Lambda2 -->|POST notification| Slack[Slack Incoming Webhook]
+

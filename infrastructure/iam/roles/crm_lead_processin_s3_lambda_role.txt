@@ -1,0 +1,6 @@
+Name: crm_lead_processing_s3_lambda_role Info
+Description: CRM Lead Processing project - role to allow access to Lambda and S3 from API Gateway
+Permissions:
+  AmazonS3FullAccess
+  AWSLambda_FullAccess
+  CloudWatchLogsFullAccess

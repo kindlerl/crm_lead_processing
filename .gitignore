@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.* 
+*.ipynb_checkpoints
+
+# macOS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local data dumps (never commit real data)
+# For THIS project, local data files are needed
+data/*
+!dashboard/data/wistia_gold_snapshot.csv
+
+# Skip project documentation
+# Project_Documentation/*
+
+# Ignore any MS Word lock files
+~$*
+
+# Ignore any drawio backup files
+*.bkp
+
+# Logs / temp
+*.log
+tmp/
+cache/
+
+# Local artifacts
+docs/workflow_graph.json
+
+# Never commit secrets
+secrets/
+*.key
+*.pem
+*accessKeys*.csv
+.env*
+*.tfstate
